@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ally</title>
+    <style>
+        .skip {
+            background-color: #ffa500;
+            padding: 8px;
+            border: 2px solid #000000;
+            position: absolute; /* positions relative to top left of viewport */
+            left: -999px; /* pushes item off screen */
+            top: 10px;
+        }
+        .skip:focus { /* focus is when its tabbed to */
+            left: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Accessibility</h1>
+    <a href="#skip" class="skip">Skip to Content</a>
+    <nav>
+        <a href="http:www.amazon.com" tabindex="3">Amazon</a><br>
+        <a href="http:www.google.com" tabindex="2">Google</a><br>
+        <a href="http:www.Ebay.com" tabindex="1">Ebay</a>
+    </nav>
+    <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Reiciendis possimus illo, necessitatibus quasi dolorum sapiente error magni cupiditate, autem ex neque dolor delectus consequuntur recusandae culpa? Ab distinctio sapiente fugiat?</p>
+    <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Reiciendis possimus illo, necessitatibus quasi dolorum sapiente error magni cupiditate, autem ex neque dolor delectus consequuntur recusandae culpa? Ab distinctio sapiente fugiat?</p>
+    <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Reiciendis possimus illo, necessitatibus quasi dolorum sapiente error magni cupiditate, autem ex neque dolor delectus consequuntur recusandae culpa? Ab distinctio sapiente fugiat?</p>
+    <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Reiciendis possimus illo, necessitatibus quasi dolorum sapiente error magni cupiditate, autem ex neque dolor delectus consequuntur recusandae culpa? Ab distinctio sapiente fugiat?</p>
+    <p id="skip">This is the main content of the site.</p>
+</body>
+</html>
