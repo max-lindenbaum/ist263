@@ -1,0 +1,477 @@
+/* Grid Guide - IST 263 project stylesheet (Max Lindenbaum)
+   Palette from the Unit 07 style document, all text pairs WCAG AA */
+
+* { box-sizing: border-box; }
+
+/* Keeps jump links from landing under the sticky navigation */
+html { scroll-padding-top: 80px; }
+
+body {
+    margin: 0;
+    background-color: #FFFFFF;
+    color: #1A1A1A;
+    font-family: Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+}
+
+h1, h2, h3 { color: #15151E; }
+h1 { font-size: 2.4em; margin: 0 0 10px 0; }
+h2 { font-size: 1.7em; margin-top: 40px; }
+h3 { font-size: 1.2em; margin-bottom: 6px; }
+
+a { color: #D00000; }
+
+img { max-width: 100%; height: auto; display: block; }
+
+/* Navigation (same bar on every page, sticky) */
+nav {
+    background-color: #15151E;
+    color: #FFFFFF;
+    padding: 12px max(24px, calc((100% - 1052px) / 2));
+    position: sticky;
+    top: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    z-index: 10;
+}
+
+nav .logo {
+    color: #FFFFFF;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-decoration: none;
+    font-size: 1.2em;
+}
+
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 24px;
+}
+
+nav ul a {
+    color: #FFFFFF;
+    text-decoration: none;
+    padding: 6px 2px;
+    border-bottom: 3px solid transparent;
+}
+
+nav ul a:hover,
+nav ul a.current {
+    border-bottom-color: #E10600;
+}
+
+/* Page sections */
+.page-header {
+    background-color: #F3F3F3;
+    padding: 40px max(24px, calc((100% - 1052px) / 2));
+}
+
+main { max-width: 1100px; margin: 0 auto; padding: 0 24px 40px 24px; }
+
+.hero {
+    display: flex;
+    gap: 32px;
+    align-items: center;
+    background-color: #F3F3F3;
+    padding: 40px max(24px, calc((100% - 1052px) / 2));
+}
+.hero div { flex: 1; }
+.hero img { flex: 1; width: 50%; }
+
+.btn {
+    display: inline-block;
+    background-color: #E10600;
+    color: #FFFFFF;
+    padding: 10px 18px;
+    text-decoration: none;
+    border-radius: 4px;
+    margin-right: 10px;
+    margin-top: 10px;
+}
+.btn.outline {
+    background-color: transparent;
+    color: #D00000;
+    border: 2px solid #D00000;
+}
+
+.band {
+    display: flex;
+    gap: 32px;
+    align-items: center;
+    margin: 40px 0;
+}
+.band img { width: 40%; }
+.band div { flex: 1; }
+.band.reverse { flex-direction: row-reverse; }
+
+/* Fast-facts stat tiles */
+.stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    list-style: none;
+    padding: 0;
+}
+.stats li {
+    flex: 1 1 150px;
+    background-color: #F3F3F3;
+    border-top: 4px solid #E10600;
+    padding: 14px;
+    text-align: center;
+}
+.stats b { display: block; font-size: 1.6em; color: #15151E; }
+
+/* Race weekend: five numbered cards (CSS Grid) */
+.steps {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 18px;
+    list-style: none;
+    padding: 0;
+    margin-top: 36px;
+}
+.steps li {
+    position: relative;
+    border: 1px solid #DDDDDD;
+    border-radius: 4px;
+    padding: 14px;
+}
+.steps li img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.step-num {
+    position: absolute;
+    top: -16px;
+    left: 14px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: #15151E;
+    color: #FFFFFF;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Tables */
+table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+th, td { border: 1px solid #CCCCCC; padding: 8px; text-align: left; }
+th { background-color: #15151E; color: #FFFFFF; }
+tr:nth-child(even) td { background-color: #F3F3F3; }
+
+/* Start here cards and team cards */
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+.card {
+    flex: 1 1 300px;
+    border: 1px solid #DDDDDD;
+    border-top: 6px solid var(--team, #15151E);
+    border-radius: 4px;
+    background-color: #FFFFFF;
+    padding: 16px;
+}
+.card p.meta { color: #555555; font-size: 0.9em; margin-top: 0; }
+.card img { margin: 10px 0; }
+.card ul { padding-left: 20px; }
+
+/* Team color accent bars on the Grid page */
+.alpine { --team: #0093CC; }
+.aston-martin { --team: #229971; }
+.audi { --team: #BB0A30; }
+.cadillac { --team: #000000; }
+.ferrari { --team: #E80020; }
+.haas { --team: #B6BABD; }
+.mclaren { --team: #FF8000; }
+.mercedes { --team: #27F4D2; }
+.racing-bulls { --team: #6692FF; }
+.red-bull { --team: #3671C6; }
+.williams { --team: #64C4FF; }
+
+/* Glossary page: sidebar + main column */
+.two-col { display: flex; gap: 32px; align-items: flex-start; padding-top: 32px; }
+.sidebar {
+    flex: 0 0 200px;
+    position: sticky;
+    top: 70px;
+    background-color: #F3F3F3;
+    padding: 16px;
+}
+.sidebar h2 { font-size: 1.2em; margin: 0 0 10px 0; }
+.sidebar ul { list-style: none; padding: 0; margin: 0; }
+.sidebar .az { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 16px; }
+.sidebar .az a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 30px;
+    height: 30px;
+    background-color: #FFFFFF;
+    border: 1px solid #767676;
+    text-decoration: none;
+}
+.sidebar .az a:hover { background-color: #15151E; color: #FFFFFF; }
+.sidebar .sections li { border-bottom: 1px solid #CCCCCC; padding: 6px 0; }
+.glossary-main { flex: 1; min-width: 0; }
+.glossary-main h2 { margin-top: 0; }
+
+/* Glossary search box and letter groups */
+.search label { display: block; font-weight: bold; margin-bottom: 6px; }
+.search input {
+    width: 100%;
+    padding: 12px;
+    font-size: 1em;
+    border: 2px solid #767676;
+    border-radius: 4px;
+}
+.search p { color: #555555; font-size: 0.9em; margin: 6px 0 0 0; }
+.letter h3 {
+    font-size: 1.5em;
+    border-bottom: 2px solid #15151E;
+    margin: 28px 0 0 0;
+}
+
+/* The four rulebook tables, two by two (CSS Grid) */
+.rules {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+    margin: 48px 0;
+}
+.rules img { width: 100%; height: 200px; object-fit: cover; }
+
+/* Color chips in the tire and flag tables */
+.swatch {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 1px solid #15151E;
+    margin-right: 8px;
+    vertical-align: -2px;
+}
+.white { background-color: #FFFFFF; }
+.green { background-color: #1E9E3A; }
+.yellow { background-color: #FFD500; }
+.red { background-color: #E10600; }
+.blue { background-color: #1E5BD8; }
+.black { background-color: #000000; }
+.stripes { background: repeating-linear-gradient(90deg, #FFD500 0 4px, #E10600 4px 8px); }
+.bw { background: linear-gradient(135deg, #000000 50%, #FFFFFF 50%); }
+.orange { background: radial-gradient(circle, #FF8000 40%, #000000 45%); }
+.chequered { background: repeating-conic-gradient(#000000 0 25%, #FFFFFF 0 50%) 0 0 / 8px 8px; }
+
+dl dt { font-weight: bold; color: #15151E; margin-top: 14px; }
+dl dd { margin-left: 0; }
+
+/* Footer */
+footer {
+    background-color: #15151E;
+    color: #FFFFFF;
+    padding: 20px max(24px, calc((100% - 1052px) / 2));
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+footer a { color: #FFFFFF; margin-left: 16px; }
+
+/* Accessibility helpers */
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    background-color: #FFFFFF;
+    color: #D00000;
+    padding: 12px 18px;
+    z-index: 20;
+}
+.skip-link:focus { left: 10px; top: 10px; }
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+.table-scroll:focus-visible { outline: 3px solid #1E5BD8; outline-offset: 2px; }
+nav a:focus-visible,
+nav button:focus-visible { outline-color: #FFFFFF; }
+
+/* Menu button, only shown on phones (see the media query) */
+.menu-btn { display: none; }
+
+/* Wide tables scroll inside their own box instead of pushing the page sideways */
+.table-scroll { position: relative; overflow-x: auto; }
+
+/* Videos keep a 16:9 shape at any width */
+.video { max-width: 800px; margin: 0 auto; }
+.video iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; display: block; }
+
+/* Home page: the four car changes, two by two (CSS Grid) */
+.car-changes {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px 24px;
+}
+.start { background-color: #F3F3F3; padding: 24px; margin-top: 40px; }
+.start h2 { margin-top: 0; }
+
+/* Grid page: engine filter bar, sticky under the navigation */
+.filter-bar {
+    position: sticky;
+    top: 53px;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: #FFFFFF;
+    border-bottom: 1px solid #CCCCCC;
+    padding: 14px 0;
+    margin-bottom: 24px;
+}
+.filter-label { font-weight: bold; }
+.filter-count { margin-left: auto; color: #555555; font-size: 0.9em; }
+.chip {
+    font: inherit;
+    font-size: 0.9em;
+    white-space: nowrap;
+    background-color: #FFFFFF;
+    color: #15151E;
+    border: 2px solid #767676;
+    border-radius: 20px;
+    padding: 5px 14px;
+    cursor: pointer;
+}
+.chip:hover { border-color: #E10600; }
+.chip[aria-pressed="true"] { background-color: #15151E; border-color: #15151E; color: #FFFFFF; }
+
+/* Grid page: team cards, three columns (CSS Grid) */
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+.team-grid .card { display: flex; flex-direction: column; }
+.team-grid .card[hidden] { display: none; }
+.card h2 { font-size: 1.3em; margin: 0; }
+.team-grid .card p.meta { text-transform: uppercase; letter-spacing: 1px; font-size: 0.8em; }
+.team-grid .card img { width: 100%; margin-top: 0; }
+
+/* Flip cards (CSS transforms and transitions).
+   Both faces sit in the same grid cell, so the card is as tall as the taller face.
+   The back starts turned around; adding the "flipped" class turns the whole panel. */
+.flip { perspective: 1000px; flex: 1; display: grid; }
+.flip-inner {
+    display: grid;
+    transform-style: preserve-3d;
+    transition: transform 0.6s;
+}
+.face {
+    grid-area: 1 / 1;
+    backface-visibility: hidden;
+    transition: visibility 0s 0.3s;
+}
+.back {
+    transform: rotateY(180deg);
+    visibility: hidden;
+    background-color: #15151E;
+    color: #FFFFFF;
+    border-radius: 4px;
+    padding: 14px;
+    font-size: 0.95em;
+}
+.back p { margin: 0; }
+.flipped .flip-inner { transform: rotateY(180deg); }
+.flipped .front { visibility: hidden; }
+.flipped .back { visibility: visible; }
+
+.flip-btn {
+    font: inherit;
+    font-weight: bold;
+    margin-top: 14px;
+    padding: 8px;
+    background-color: #FFFFFF;
+    color: #D00000;
+    border: 2px solid #D00000;
+    border-radius: 4px;
+    cursor: pointer;
+}
+.flip-btn:hover { background-color: #D00000; color: #FFFFFF; }
+
+/* Driver list with car-number badges */
+.card ul.drivers { list-style: none; padding: 0; margin: 12px 0 0 0; }
+.drivers li { display: flex; align-items: center; gap: 10px; margin: 6px 0; }
+.drivers .num {
+    flex: 0 0 34px;
+    height: 34px;
+    border: 2px solid #15151E;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 0.85em;
+}
+
+/* Visitors who turn off motion on their device get no flip animation */
+@media (prefers-reduced-motion: reduce) {
+    .flip-inner, .face { transition: none; }
+}
+
+/* Responsive: tablets */
+@media (max-width: 900px) {
+    .team-grid { grid-template-columns: repeat(2, 1fr); }
+    .steps { grid-template-columns: repeat(2, 1fr); row-gap: 32px; }
+    .rules { grid-template-columns: minmax(0, 1fr); }
+    .filter-bar { overflow-x: auto; }
+    .filter-label, .filter-count { white-space: nowrap; }
+}
+
+/* Responsive: phones, one column and a menu button */
+@media (max-width: 700px) {
+    nav { padding: 12px 20px; }
+    .menu-btn {
+        display: block;
+        font: inherit;
+        background-color: transparent;
+        color: #FFFFFF;
+        border: 2px solid #FFFFFF;
+        border-radius: 4px;
+        padding: 4px 12px;
+        cursor: pointer;
+    }
+    .menu-btn::before { content: "\2630\00a0"; }
+    nav ul { display: none; flex-direction: column; gap: 0; width: 100%; margin-top: 12px; }
+    nav ul.open { display: flex; }
+    nav ul a {
+        display: block;
+        padding: 12px;
+        border-bottom: none;
+        border-top: 1px solid #44444D;
+        border-left: 5px solid transparent;
+    }
+    nav ul a:hover,
+    nav ul a.current { border-left-color: #E10600; }
+    .hero, .band, .band.reverse, .two-col { flex-direction: column; align-items: stretch; }
+    .hero { flex-direction: column-reverse; }
+    .hero img, .band img { width: 100%; }
+    .stats li { flex-basis: 40%; }
+    .team-grid, .steps, .car-changes { grid-template-columns: minmax(0, 1fr); }
+    .sidebar { position: static; flex: none; width: 100%; }
+    .page-header { padding: 24px; }
+    h1 { font-size: 1.8em; }
+    footer { flex-direction: column; }
+    footer a { margin-left: 0; margin-right: 16px; }
+}
